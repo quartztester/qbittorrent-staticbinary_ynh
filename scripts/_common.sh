@@ -23,13 +23,8 @@ EOF
 
 # WebUI password hash is Qt QPasswordDigestor format: PBKDF2-HMAC-SHA512, 100000 iterations, "salt:derived" in base64.
 render_qbt_config() {
-    webui_pwd_hash="$(python3 - "$webui_password" <<'PY'
-import base64, hashlib, os, sys
-salt = os.urandom(16)
-dk = hashlib.pbkdf2_hmac("sha512", sys.argv[1].encode(), salt, 100000)
-print(base64.b64encode(salt).decode() + ":" + base64.b64encode(dk).decode())
-PY
-)"
+    # one-liner on purpose: the linter's line-based bash parser trips on multi-line quotes/heredocs inside $()
+    webui_pwd_hash="$(python3 -c 'import base64,hashlib,os,sys; salt=os.urandom(16); dk=hashlib.pbkdf2_hmac("sha512", sys.argv[1].encode(), salt, 100000); print(base64.b64encode(salt).decode()+":"+base64.b64encode(dk).decode())' "$webui_password")"
 
     # YunoHost booleans arrive as 1/0 or true/false depending on the arg-serialization path; normalize.
     local anon="${anonymous:-true}"

@@ -1,0 +1,26 @@
+version = "1.0"
+
+# Read-only status panel; values come from get__ functions in scripts/config.
+# Editable values live in app settings (see doc/ADMIN.md).
+
+[main]
+
+    [main.status]
+
+        [main.status.i2p_status]
+        ask.en = "I2P mode enabled"
+        ask.fr = "Mode I2P activé"
+        type = "string"
+        bind = "null"
+
+        [main.status.sam_endpoint]
+        ask.en = "I2P SAM endpoint"
+        ask.fr = "Point d'accès SAM I2P"
+        type = "string"
+        bind = "null"
+
+        [main.status.webui_endpoint]
+        ask.en = "WebUI endpoint"
+        ask.fr = "Point d'accès WebUI"
+        type = "string"
+        bind = "null"

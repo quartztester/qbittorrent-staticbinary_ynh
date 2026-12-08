@@ -81,6 +81,7 @@ ram.runtime = "256M"
 
     [resources.sources.main.autoupdate]
     strategy = "latest_github_release"
+    upstream = "https://github.com/userdocs/qbittorrent-nox-static"
     asset.amd64 = "^x86_64-qbittorrent-nox$"
     asset.arm64 = "^aarch64-qbittorrent-nox$"
     asset.armhf = "^armhf-qbittorrent-nox$"
@@ -92,6 +93,11 @@ ram.runtime = "256M"
     [resources.sources.py313.amd64]
     url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.13.18%2B20261026-x86_64-unknown-linux-gnu-install_only.tar.gz"
     sha256 = "126343c54daff4068efc1ac269518d0cc202d57857794948103dd1454e8881be"
+
+    [resources.sources.py313.autoupdate]
+    strategy = "latest_github_release"
+    upstream = "https://github.com/astral-sh/python-build-standalone"
+    asset.amd64 = '^cpython-3\.13\.\d+\+\d{8}-x86_64-unknown-linux-gnu-install_only\.tar\.gz$'
 
 
     [resources.system_user]
