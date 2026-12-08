@@ -8,5 +8,5 @@ test_format = 1.0
     exclude = ["install.subdir"]
     args.anonymous = "true"
 
-    [test_upgrade_from.b8267337]
+    [default.test_upgrade_from.b8267337]
     name = "5.3.0~ynh1"
